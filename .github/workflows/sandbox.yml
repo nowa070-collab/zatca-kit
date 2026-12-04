@@ -32,6 +32,34 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,integration]"
 
+      - name: Validate Sandbox secrets
+        env:
+          ZATCA_BASE_URL: ${{ secrets.ZATCA_BASE_URL }}
+          ZATCA_USERNAME: ${{ secrets.ZATCA_USERNAME }}
+          ZATCA_PASSWORD: ${{ secrets.ZATCA_PASSWORD }}
+          ZATCA_AUTHENTICATION_CERTIFICATE: ${{ secrets.ZATCA_AUTHENTICATION_CERTIFICATE }}
+          ZATCA_PRIVATE_KEY_PEM: ${{ secrets.ZATCA_PRIVATE_KEY_PEM }}
+          ZATCA_CERTIFICATE_PEM: ${{ secrets.ZATCA_CERTIFICATE_PEM }}
+          ZATCA_TEST_VAT_NUMBER: ${{ secrets.ZATCA_TEST_VAT_NUMBER }}
+        run: |
+          missing=0
+          for name in \
+            ZATCA_BASE_URL \
+            ZATCA_USERNAME \
+            ZATCA_PASSWORD \
+            ZATCA_AUTHENTICATION_CERTIFICATE \
+            ZATCA_PRIVATE_KEY_PEM \
+            ZATCA_CERTIFICATE_PEM \
+            ZATCA_TEST_VAT_NUMBER; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error title=Missing Sandbox secret::$name is not configured in the zatca-sandbox environment"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+
       - name: Run Sandbox integration tests
         env:
           ZATCA_BASE_URL: ${{ secrets.ZATCA_BASE_URL }}

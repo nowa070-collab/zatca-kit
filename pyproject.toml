@@ -19,7 +19,13 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest>=8", "flake8>=7", "black>=24", "build", "twine"]
+integration = ["cryptography>=42"]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: calls the ZATCA Integration Sandbox",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/zatca_kit"]

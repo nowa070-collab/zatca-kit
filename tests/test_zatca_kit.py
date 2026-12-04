@@ -55,3 +55,27 @@ def test_invoice_totals_and_xml():
 def test_empty_invoice_rejected():
     with pytest.raises(ValueError):
         Invoice(number="X", seller=Seller("A", VAT), items=[])
+
+
+def _note(**kw):
+    return Invoice(number="CN-001", seller=Seller("A", VAT), items=[LineItem("Refund", 1, "10")], **kw)
+
+
+def test_credit_note_xml():
+    inv = _note(doc_type="credit_note", billing_reference="INV-001", reason="Returned item")
+    xml = to_ubl_xml(inv)
+    root = ET.fromstring(xml.split("?>", 1)[1])
+    assert root.find("{*}InvoiceTypeCode").text == "381"
+    assert root.find(".//{*}InvoiceDocumentReference/{*}ID").text == "INV-001"
+    assert root.find(".//{*}InstructionNote").text == "Returned item"
+
+
+def test_debit_note_code():
+    assert _note(doc_type="debit_note", billing_reference="INV-1", reason="Price change").type_code == "383"
+
+
+def test_note_requires_reference():
+    with pytest.raises(ValueError):
+        _note(doc_type="credit_note")
+    with pytest.raises(ValueError):
+        _note(doc_type="receipt")

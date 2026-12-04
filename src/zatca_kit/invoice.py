@@ -11,6 +11,8 @@ from .qr import encode_qr
 from .validators import validate_vat_number
 
 VAT_RATE = Decimal("0.15")
+# UNTDID 1001 codes used by ZATCA
+DOC_TYPE_CODES = {"invoice": "388", "debit_note": "383", "credit_note": "381"}
 _CENT = Decimal("0.01")
 
 
@@ -86,10 +88,21 @@ class Invoice:
     currency: str = "SAR"
     uuid: str = field(default_factory=lambda: str(_uuid.uuid4()))
     simplified: bool = True  # B2C simplified tax invoice vs. B2B standard
+    doc_type: str = "invoice"  # "invoice", "credit_note" or "debit_note"
+    billing_reference: Optional[str] = None  # original invoice number (notes only)
+    reason: Optional[str] = None  # reason for issuing a credit/debit note
 
     def __post_init__(self):
         if not self.items:
             raise ValueError("Invoice must contain at least one line item")
+        if self.doc_type not in DOC_TYPE_CODES:
+            raise ValueError(f"doc_type must be one of {sorted(DOC_TYPE_CODES)}")
+        if self.doc_type != "invoice" and not (self.billing_reference and self.reason):
+            raise ValueError("Credit and debit notes require billing_reference and reason")
+
+    @property
+    def type_code(self) -> str:
+        return DOC_TYPE_CODES[self.doc_type]
 
     @property
     def total_excluding_vat(self) -> Decimal:

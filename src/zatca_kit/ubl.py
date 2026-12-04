@@ -61,9 +61,12 @@ def to_ubl_xml(inv: Invoice) -> str:
     _sub(root, CBC + "IssueDate", dt.strftime("%Y-%m-%d"))
     _sub(root, CBC + "IssueTime", dt.strftime("%H:%M:%S"))
     # 388 = tax invoice; name code 0200000 = simplified, 0100000 = standard
-    _sub(root, CBC + "InvoiceTypeCode", "388", name="0200000" if inv.simplified else "0100000")
+    _sub(root, CBC + "InvoiceTypeCode", inv.type_code, name="0200000" if inv.simplified else "0100000")
     _sub(root, CBC + "DocumentCurrencyCode", inv.currency)
     _sub(root, CBC + "TaxCurrencyCode", inv.currency)
+    if inv.billing_reference:
+        br = _sub(_sub(root, CAC + "BillingReference"), CAC + "InvoiceDocumentReference")
+        _sub(br, CBC + "ID", inv.billing_reference)
 
     s = inv.seller
     _party(root, "AccountingSupplierParty", s.name, s.vat_number, s.city, s.country_code,
@@ -71,6 +74,11 @@ def to_ubl_xml(inv: Invoice) -> str:
     if inv.buyer:
         b = inv.buyer
         _party(root, "AccountingCustomerParty", b.name, b.vat_number, b.city, b.country_code)
+
+    if inv.reason:
+        pm = _sub(root, CAC + "PaymentMeans")
+        _sub(pm, CBC + "PaymentMeansCode", "10")
+        _sub(pm, CBC + "InstructionNote", inv.reason)
 
     cur = {"currencyID": inv.currency}
     tt = _sub(root, CAC + "TaxTotal")

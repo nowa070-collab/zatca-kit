@@ -4,12 +4,13 @@ Lightweight, dependency-free Python tools for **Saudi ZATCA (Fatoora) e-invoicin
 
 [العربية ↓](#بالعربية)
 
-## Features (v0.1)
+## Features
 
 - **Phase 1 QR codes** – TLV + Base64 encoding/decoding (seller name, VAT number, timestamp, total, VAT), with full Arabic (UTF-8) support.
 - **VAT calculation** – `Decimal`-based line and invoice totals, discounts, and per-rate VAT breakdown (15% default).
 - **VAT number validation** – 15 digits, starting and ending with `3`.
 - **UBL 2.1 XML** – unsigned invoice skeleton following the ZATCA data model (simplified B2C and standard B2B).
+- **Credit & debit notes** – type codes 381/383 with billing reference and reason.
 - Zero runtime dependencies, Python 3.9+.
 
 ## Install
@@ -34,6 +35,15 @@ print(inv.qr_code())            # Base64 TLV string -> render with any QR librar
 print(to_ubl_xml(inv))          # UBL 2.1 XML
 ```
 
+Credit note referencing an original invoice:
+
+```python
+note = Invoice(
+    number="CN-001", seller=inv.seller, items=[LineItem("Coffee", 1, "10.00")],
+    doc_type="credit_note", billing_reference="INV-001", reason="Returned item",
+)
+```
+
 Decode an existing QR payload:
 
 ```python
@@ -46,7 +56,7 @@ print(decode_qr("AQ..."))
 - [ ] Phase 2: XML canonicalization, invoice hash and cryptographic stamp
 - [ ] CSR generation and onboarding helpers
 - [ ] Clearance / reporting API client (sandbox & production)
-- [ ] Credit / debit notes
+- [x] Credit / debit notes (v0.2)
 - [ ] PDF/A-3 with embedded XML
 - [ ] Publish to PyPI
 
@@ -68,5 +78,6 @@ MIT
 - حساب ضريبة القيمة المضافة بدقة (15%) مع الخصومات.
 - التحقق من صحة الرقم الضريبي.
 - إنشاء ملف XML بصيغة UBL 2.1.
+- إشعارات دائنة ومدينة مرتبطة بالفاتورة الأصلية.
 
 المساهمات مرحب بها. المكتبة غير تابعة لهيئة الزكاة، يرجى التحقق من المخرجات بأدوات الهيئة الرسمية قبل الاستخدام الفعلي.

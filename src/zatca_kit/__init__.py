@@ -2,13 +2,13 @@
 
 from .qr import encode_qr, decode_qr, QRData
 from .validators import is_valid_vat_number, validate_vat_number
-from .invoice import Invoice, LineItem, Seller, Buyer, VAT_RATE
+from .invoice import Invoice, LineItem, Seller, Buyer, VAT_RATE, DOC_TYPE_CODES
 from .ubl import to_ubl_xml
 
 __all__ = [
     "encode_qr", "decode_qr", "QRData",
     "is_valid_vat_number", "validate_vat_number",
-    "Invoice", "LineItem", "Seller", "Buyer", "VAT_RATE",
+    "Invoice", "LineItem", "Seller", "Buyer", "VAT_RATE", "DOC_TYPE_CODES",
     "to_ubl_xml",
 ]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

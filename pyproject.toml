@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Lightweight, dependency-free Python tools for Saudi ZATCA (Fatoora) e-invoicing: QR codes, VAT math, UBL XML."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["zatca", "fatoora", "e-invoice", "saudi", "vat", "ksa", "ubl", "qr"]
 classifiers = [
   "Programming Language :: Python :: 3",

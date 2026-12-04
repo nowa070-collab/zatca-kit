@@ -11,7 +11,7 @@ Lightweight, dependency-free Python tools for **Saudi ZATCA (Fatoora) e-invoicin
 - **VAT number validation** – 15 digits, starting and ending with `3`.
 - **UBL 2.1 XML** – unsigned invoice skeleton following the ZATCA data model (simplified B2C and standard B2B).
 - **Credit & debit notes** – type codes 381/383 with billing reference and reason.
-- Zero runtime dependencies, Python 3.9+.
+- Zero runtime dependencies, Python 3.10+.
 
 ## Install
 

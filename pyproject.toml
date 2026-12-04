@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zatca-kit"
+version = "0.1.0"
+description = "Lightweight, dependency-free Python tools for Saudi ZATCA (Fatoora) e-invoicing: QR codes, VAT math, UBL XML."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["zatca", "fatoora", "e-invoice", "saudi", "vat", "ksa", "ubl", "qr"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Natural Language :: Arabic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zatca_kit"]
